@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head', { title: 'Admin Panel' }) %>
+</head>
+<body class="superadmin">
+    <main>
+        <h1>Hello <%= user.name %></h1>
+        <p><%= user.email %></p>
+        <p><a href="/home">Back to Home</a></p>
+    </main>
+</body>
+</html>

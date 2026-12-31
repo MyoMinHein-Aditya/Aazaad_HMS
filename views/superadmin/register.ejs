@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('../partials/head', { title: 'SuperAdmin Register' }) %>
+</head>
+<body class="superadmin">
+    <main>
+        <h1>SuperAdmin Register</h1>
+        <% if (error) { %><p class="error"><%= error %></p><% } %>
+        <form action="/register/superadmin" method="post">
+            <label for="useremail">Admin Email</label>
+            <input type="email" id="useremail" name="useremail" value="<%= values.email %>" autocomplete="email" required>
+            <label for="username">Name</label>
+            <input type="text" id="username" name="username" value="<%= values.name %>" autocomplete="name" required>
+            <label for="userpassword">Password</label>
+            <input type="password" id="userpassword" name="userpassword" autocomplete="new-password" required>
+            <button type="submit">Register</button>
+        </form>
+        <p>Already registered? <a href="/login/superadmin">Login as SuperAdmin</a></p>
+        <p><a href="/register">Choose another role</a></p>
+    </main>
+</body>
+</html>
