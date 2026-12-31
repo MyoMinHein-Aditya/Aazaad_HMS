@@ -1,0 +1,18 @@
+{
+  "name": "aazaad-hms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hostel Management System with Student, Rector and SuperAdmin logins",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "postinstall": "node -e \"const fs=require('fs');fs.mkdirSync('DataBase',{recursive:true});if(!fs.existsSync('DataBase/user.json'))fs.writeFileSync('DataBase/user.json','[]')\""
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3"
+  }
+}
