@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ractor</title>
+</head>
+<body>
+    <h1>ractoradminpage</h1>
+    <h2><%= user.user_name %> - <%= hostel.hostel_name %></h2>
+    <a href="/logout">Logout</a>
+
+    <h2>Students and rooms</h2>
+    <ul>
+        <% students.forEach(function(student){ %>
+            <li>
+                <%= student.user_name %> - room: <%= student.room_no %>
+                <form action="/give-room" method="post">
+                    <input type="hidden" name="studentid" value="<%= student.user_id %>">
+                    <select name="roomno">
+                        <% hostel.rooms.forEach(function(room){ %>
+                            <option value="<%= room.room_no %>"><%= room.room_no %></option>
+                        <% }) %>
+                        <option value="none">No room</option>
+                    </select>
+                    <button type="submit">Give Room</button>
+                </form>
+            </li>
+        <% }) %>
+    </ul>
+
+    <h2>Complaints</h2>
+    <ul>
+        <% hostel.complaints.forEach(function(cmp){ %>
+            <li>
+                <%= cmp.user_name %> : <%= cmp.text %> (<%= cmp.status %>)
+                <% if(cmp.status == 'Pending'){ %>
+                    <form action="/solve-complaint" method="post">
+                        <input type="hidden" name="complaintid" value="<%= cmp.complaint_id %>">
+                        <button type="submit">Solve</button>
+                    </form>
+                <% } %>
+            </li>
+        <% }) %>
+    </ul>
+
+    <h2>Leave requests</h2>
+    <ul>
+        <% hostel.leaves.forEach(function(lv){ %>
+            <li>
+                <%= lv.user_name %> : <%= lv.from_date %> to <%= lv.to_date %> - <%= lv.reason %> (<%= lv.status %>)
+                <% if(lv.status == 'Pending'){ %>
+                    <form action="/update-leave" method="post">
+                        <input type="hidden" name="leaveid" value="<%= lv.leave_id %>">
+                        <input type="hidden" name="status" value="Approved">
+                        <button type="submit">Approve</button>
+                    </form>
+                    <form action="/update-leave" method="post">
+                        <input type="hidden" name="leaveid" value="<%= lv.leave_id %>">
+                        <input type="hidden" name="status" value="Rejected">
+                        <button type="submit">Reject</button>
+                    </form>
+                <% } %>
+            </li>
+        <% }) %>
+    </ul>
+
+    <h2>Hostel notices</h2>
+    <form action="/add-notice" method="post">
+        <input type="text" name="notice" placeholder="write notice">
+        <button type="submit">Post Notice</button>
+    </form>
+    <ul>
+        <% hostel.notices.forEach(function(ntc){ %>
+            <li>
+                <%= ntc.text %>
+                <form action="/delete-notice" method="post">
+                    <input type="hidden" name="noticeid" value="<%= ntc.notice_id %>">
+                    <button type="submit">Delete</button>
+                </form>
+            </li>
+        <% }) %>
+    </ul>
+</body>
+</html>
