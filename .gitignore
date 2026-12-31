@@ -1,3 +1,4 @@
 node_modules/
-DataBase/user.json
+database/users.json
+database/hostels.json
 .env
