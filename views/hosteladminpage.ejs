@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Admin</title>
+</head>
+<body>
+    <h1>hostel admin page</h1>
+    <h2><%= hostel.hostel_name %></h2>
+    <a href="/logout">Logout</a>
+
+    <h2>Register ractor or student</h2>
+    <form action="/register-user" method="post">
+        <select name="userrole">
+            <option value="ractor">ractor</option>
+            <option value="student">student</option>
+        </select>
+        <input type="text" name="username" placeholder="enter name">
+        <input type="email" name="useremail" placeholder="enter email">
+        <input type="password" name="userpassword" placeholder="enter password">
+        <button type="submit">Register</button>
+    </form>
+
+    <ul>
+        <% users.forEach(function(usr){ %>
+            <li><%= usr.user_name %> - <%= usr.user_email %> - <%= usr.role %></li>
+        <% }) %>
+    </ul>
+
+    <h2>Rooms</h2>
+    <form action="/add-room" method="post">
+        <input type="text" name="roomno" placeholder="enter room number">
+        <input type="number" name="capacity" placeholder="enter capacity">
+        <button type="submit">Add Room</button>
+    </form>
+    <ul>
+        <% hostel.rooms.forEach(function(room){ %>
+            <li>
+                Room <%= room.room_no %> - capacity <%= room.capacity %>
+                <form action="/delete-room" method="post">
+                    <input type="hidden" name="roomno" value="<%= room.room_no %>">
+                    <button type="submit">Delete</button>
+                </form>
+            </li>
+        <% }) %>
+    </ul>
+</body>
+</html>
