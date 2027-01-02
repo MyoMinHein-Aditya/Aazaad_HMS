@@ -9,57 +9,28 @@
     <h1>superadminpage</h1>
     <a href="/logout">Logout</a>
 
+    <h2>Register a rector</h2>
+    <form action="/register-rector" method="post">
+        <input type="text" name="rectorname" placeholder="enter rector name">
+        <input type="email" name="rectoremail" placeholder="enter rector email">
+        <input type="password" name="rectorpassword" placeholder="enter password">
+        <button type="submit">Register Rector</button>
+    </form>
+
     <h2>Register a hostel</h2>
     <form action="/register-hostel" method="post">
         <input type="text" name="hostelname" placeholder="enter hostel name">
         <input type="email" name="hostelemail" placeholder="enter hostel email">
         <input type="password" name="hostelpassword" placeholder="enter password">
+        <select type="text" name="rectorid">
+            <% users.forEach(function(rector){ %>
+                <% if(rector.role == 'ractor'){ %>
+                    <option value="<%= rector._id %>"><%= rector.user_name %></option>
+                <% } %>
+            <% }) %>
+        </select>
         <button type="submit">Register Hostel</button>
     </form>
 
-    <h2>Hostels</h2>
-    <ul>
-        <% hostels.forEach(function(hstl){ %>
-            <li>
-                <%= hstl.hostel_name %> - <%= hstl.hostel_email %>
-                <form action="/delete-hostel" method="post">
-                    <input type="hidden" name="hostelid" value="<%= hstl.hostel_id %>">
-                    <button type="submit">Delete</button>
-                </form>
-            </li>
-        <% }) %>
-    </ul>
-
-    <h2>Users</h2>
-    <ul>
-        <% users.forEach(function(usr){ %>
-            <li>
-                <%= usr.user_name %> - <%= usr.user_email %> - <%= usr.role %>
-                <% if(usr.role != 'admin'){ %>
-                    <form action="/delete-user" method="post">
-                        <input type="hidden" name="userid" value="<%= usr.user_id %>">
-                        <button type="submit">Delete</button>
-                    </form>
-                <% } %>
-            </li>
-        <% }) %>
-    </ul>
-
-    <h2>Notices for all hostels</h2>
-    <form action="/admin-notice" method="post">
-        <input type="text" name="notice" placeholder="write notice">
-        <button type="submit">Post Notice</button>
-    </form>
-    <ul>
-        <% admin.notices.forEach(function(ntc){ %>
-            <li>
-                <%= ntc.text %>
-                <form action="/delete-admin-notice" method="post">
-                    <input type="hidden" name="noticeid" value="<%= ntc.notice_id %>">
-                    <button type="submit">Delete</button>
-                </form>
-            </li>
-        <% }) %>
-    </ul>
 </body>
 </html>

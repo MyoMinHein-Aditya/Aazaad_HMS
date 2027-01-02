@@ -1,19 +1,18 @@
 const fs = require('fs')
 const getLogin = require('./getLogin')
+const mongoose = require('mongoose')
+const userSchema = require('../model/userSchema')
+const hostelSchema = require('../model/hostelSchema')
 
-function superadminpage(req,res){
+async function superadminpage(req,res){
     let login = getLogin(req)
     if(login.role != 'admin'){
         return res.redirect('/common-login')
     }
 
-    let userarr = JSON.parse(fs.readFileSync('database/users.json','utf-8'))
-    let hostelarr = JSON.parse(fs.readFileSync('database/hostels.json','utf-8'))
-    let curradmin = userarr.find(function(usr){
-        return usr.user_email == login.email
-    })
-
-    res.render('superadminpage.ejs', { users: userarr, hostels: hostelarr, admin: curradmin })
+    let userarr = await userSchema.find()
+    let hostelarr = await hostelSchema.find()
+    res.render('superadminpage.ejs', { users: userarr, hostels: hostelarr })
 }
 
 module.exports = superadminpage

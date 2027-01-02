@@ -1,13 +1,11 @@
-const fs = require('fs')
 const bcrypt = require('bcrypt')
 const getLogin = require('./getLogin')
+const userSchema = require('../model/userSchema')
+const hostelSchema = require('../model/hostelSchema')
 
-function registerUser(req,res){
+async function registerUser(req,res){
     let login = getLogin(req)
-    let hostelarr = JSON.parse(fs.readFileSync('database/hostels.json','utf-8'))
-    let currhostel = hostelarr.find(function(hstl){
-        return hstl.hostel_email == login.email
-    })
+    let currhostel = await hostelSchema.findOne({ hostel_email: login.email })
     if(login.role != 'hostel' || currhostel == undefined){
         return res.redirect('/common-login')
     }
@@ -18,27 +16,20 @@ function registerUser(req,res){
         return res.send('Choose ractor or student')
     }
 
-    let userarr = JSON.parse(fs.readFileSync('database/users.json','utf-8'))
-    let curruser = userarr.find(function(usr){
-        return usr.user_email == req.body.useremail
-    })
+    let curruser = await userSchema.findOne({ user_email: req.body.useremail })
 
     if(curruser != undefined){
-        res.send('This email is already registered')
+        return res.send('This email is already registered')
     }else{
         let hash = bcrypt.hashSync(req.body.userpassword,10)
-        userarr.push({
-            user_id : Date.now(),
+        let newUser = new userSchema({
             user_name : req.body.username,
             user_email : req.body.useremail,
             user_password : hash,
-            role : req.body.userrole,
-            hostel_id : currhostel.hostel_id,
-            room_no : ''
+            role : req.body.userrole
         })
-
-        fs.writeFileSync('database/users.json',JSON.stringify(userarr),'utf-8')
-        res.redirect('/hosteladminpage')
+        await newUser.save()
+        return res.redirect('/superadminpage')
     }
 }
 

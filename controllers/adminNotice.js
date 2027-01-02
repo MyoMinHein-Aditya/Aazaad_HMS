@@ -1,7 +1,9 @@
 const fs = require('fs')
 const getLogin = require('./getLogin')
+const mongoose = require('mongoose')
+const userSchema = require('../model/userSchema')
 
-function adminNotice(req,res){
+async function adminNotice(req,res){
     let login = getLogin(req)
     if(login.role != 'admin'){
         return res.redirect('/common-login')
@@ -10,13 +12,11 @@ function adminNotice(req,res){
         return res.send('Please write a notice')
     }
 
-    let userarr = JSON.parse(fs.readFileSync('database/users.json','utf-8'))
-    let curradmin = userarr.find(function(usr){
-        return usr.user_email == login.email
-    })
+    //let userarr = JSON.parse(fs.readFileSync('database/users.json','utf-8'))
+    let curradmin = await userSchema.findOne({ user_email: login.email })
     curradmin.notices.push({ notice_id : Date.now(), text : req.body.notice })
 
-    fs.writeFileSync('database/users.json',JSON.stringify(userarr),'utf-8')
+    await curradmin.save()
     res.redirect('/superadminpage')
 }
 

@@ -27,23 +27,5 @@
             <li><%= usr.user_name %> - <%= usr.user_email %> - <%= usr.role %></li>
         <% }) %>
     </ul>
-
-    <h2>Rooms</h2>
-    <form action="/add-room" method="post">
-        <input type="text" name="roomno" placeholder="enter room number">
-        <input type="number" name="capacity" placeholder="enter capacity">
-        <button type="submit">Add Room</button>
-    </form>
-    <ul>
-        <% hostel.rooms.forEach(function(room){ %>
-            <li>
-                Room <%= room.room_no %> - capacity <%= room.capacity %>
-                <form action="/delete-room" method="post">
-                    <input type="hidden" name="roomno" value="<%= room.room_no %>">
-                    <button type="submit">Delete</button>
-                </form>
-            </li>
-        <% }) %>
-    </ul>
 </body>
 </html>

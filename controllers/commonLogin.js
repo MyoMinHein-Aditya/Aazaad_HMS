@@ -2,17 +2,19 @@ const fs = require('fs')
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
 const chabi = require('../chabi')
+const mongoose = require('mongoose')
+const userSchema = require('../model/userSchema')
+const hostelSchema = require('../model/hostelSchema')
 
-function commonLogin(req,res){
+async function commonLogin(req,res){
     if(!req.body.loginemail || !req.body.loginpassword){
         return res.send('Please fill in every field')
     }
 
     if(req.body.loginrole == "hostel"){
-        let hostelarr = JSON.parse(fs.readFileSync('database/hostels.json','utf-8'))
-        let currhostel = hostelarr.find(function(hstl){
-            return hstl.hostel_email == req.body.loginemail
-        })
+        // let hostelarr = JSON.parse(fs.readFileSync('database/hostels.json','utf-8'))
+        
+        let currhostel = await hostelSchema.findOne({ hostel_email: req.body.loginemail })
         if(currhostel != undefined){
             let compare = bcrypt.compareSync(req.body.loginpassword, currhostel.hostel_password)
             if(compare == true){
@@ -26,10 +28,8 @@ function commonLogin(req,res){
             res.send('no hostels found !!')
         }
     }else{
-        let userarr = JSON.parse(fs.readFileSync('database/users.json','utf-8'))
-        let curruser = userarr.find(function(usr){
-            return usr.user_email == req.body.loginemail
-        })
+        // let userarr = JSON.parse(fs.readFileSync('database/users.json','utf-8'))
+        let curruser = await userSchema.findOne({ user_email: req.body.loginemail })
         if(curruser != undefined){
             let compare = bcrypt.compareSync(req.body.loginpassword, curruser.user_password)
             if(compare == true){

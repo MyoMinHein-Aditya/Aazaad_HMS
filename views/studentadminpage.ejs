@@ -9,56 +9,5 @@
     <h1>student admin page</h1>
     <h2><%= user.user_name %> - <%= hostel.hostel_name %></h2>
     <a href="/logout">Logout</a>
-
-    <h2>My room</h2>
-    <p>Room number: <%= user.room_no %></p>
-    <% if(user.room_no != ''){ %>
-        <p>Roommates:</p>
-        <ul>
-            <% roommates.forEach(function(mate){ %>
-                <li><%= mate.user_name %></li>
-            <% }) %>
-        </ul>
-    <% } %>
-
-    <h2>Complaints</h2>
-    <form action="/add-complaint" method="post">
-        <input type="text" name="complaint" placeholder="write complaint">
-        <button type="submit">Send</button>
-    </form>
-    <ul>
-        <% hostel.complaints.forEach(function(cmp){ %>
-            <% if(cmp.user_id == user.user_id){ %>
-                <li><%= cmp.text %> (<%= cmp.status %>)</li>
-            <% } %>
-        <% }) %>
-    </ul>
-
-    <h2>Leave</h2>
-    <form action="/apply-leave" method="post">
-        <input type="date" name="fromdate">
-        <input type="date" name="todate">
-        <input type="text" name="reason" placeholder="enter reason">
-        <button type="submit">Apply</button>
-    </form>
-    <ul>
-        <% hostel.leaves.forEach(function(lv){ %>
-            <% if(lv.user_id == user.user_id){ %>
-                <li><%= lv.from_date %> to <%= lv.to_date %> - <%= lv.reason %> (<%= lv.status %>)</li>
-            <% } %>
-        <% }) %>
-    </ul>
-
-    <h2>Notices</h2>
-    <ul>
-        <% if(admin != undefined){ %>
-            <% admin.notices.forEach(function(ntc){ %>
-                <li><%= ntc.text %></li>
-            <% }) %>
-        <% } %>
-        <% hostel.notices.forEach(function(ntc){ %>
-            <li><%= ntc.text %></li>
-        <% }) %>
-    </ul>
 </body>
 </html>
